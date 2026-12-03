@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Classic Tiles and Granites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110e;--card:#1e1a15;--line:#3a3126;--gold:#d4a84f;--gold2:#f0d994;--text:#f3ead8;--mute:#a39879;--ok:#5fd48a;--warn:#e6b24a;--bad:#e0715f;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+#intro{position:fixed;inset:0;z-index:99;background:#0d0b09;display:flex;align-items:center;justify-content:center;transition:transform 1.1s cubic-bezier(.77,0,.18,1),opacity .6s;overflow:hidden}
+#intro.out{transform:translateY(-100%);opacity:.2}
+#wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:3px;perspective:900px}
+.c{border-radius:2px;opacity:0;transform:rotateY(95deg) scale(.4);animation:pop .7s cubic-bezier(.2,.9,.3,1.2) forwards}@keyframes pop{to{opacity:.92;transform:none}}
+.t0{background:linear-gradient(135deg,#f2eee6,#cfc8b8 45%,#f6f3ec 60%,#b9b19f)}
+.t1{background:radial-gradient(circle at 20% 30%,#555 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#888 0 1px,transparent 2px),linear-gradient(135deg,#1f1f22,#34343a);background-size:14px 14px,11px 11px,100% 100%}
+.t2{background:conic-gradient(from 45deg,#7a2e22,#b0523a,#7a2e22,#b0523a,#7a2e22);background-size:50% 50%}
+.t3{background:linear-gradient(135deg,#d9c9a3,#b89b62 50%,#e6d7b0)}
+#veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,#000d 25%,#0006 80%);opacity:0;animation:fade 1s 1.6s forwards}@keyframes fade{to{opacity:1}}
+#ttl{position:relative;text-align:center;opacity:0;animation:rise 1.2s 1.9s forwards;padding:0 16px}
+@keyframes rise{from{transform:translateY(24px);letter-spacing:.6em}to{opacity:1;transform:none;letter-spacing:.22em}}
+#ttl h1{margin:0;font:600 clamp(36px,11vw,72px)/1 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.22em;text-shadow:0 0 30px #d4a84f66}
+#ttl .ln{height:1px;width:0;margin:14px auto;background:var(--gold);animation:ln 1s 2.7s forwards}@keyframes ln{to{width:min(280px,70%)}}
+#ttl p{margin:0;font:500 clamp(14px,4vw,22px) 'Cormorant Garamond',serif;letter-spacing:.5em;padding-left:.5em}
+#skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:18px;background:none;border:1px solid #fff3;color:#fffa;border-radius:20px;padding:5px 14px;font-size:12px;z-index:3}
+header{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font:600 20px 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.1em}
+.live{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#6b5d3a}.on .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+nav{display:flex;gap:6px;padding:0 12px 10px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:1px solid var(--line);color:var(--mute);padding:10px 4px;border-radius:8px;font:600 14px Inter}nav button.a{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.pg{display:none;padding:14px;max-width:960px;margin:auto}.pg.a{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row>*{flex:1 1 120px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font:16px Inter;min-width:0}
+.btn{background:var(--gold);color:#1a1405;border:0;border-radius:8px;padding:10px 16px;font:700 14px Inter}.btn.s{background:none;border:1px solid var(--line);color:var(--text);padding:6px 10px;font-weight:500;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.sw{height:64px}.b{padding:12px}
+.b h3,.card h3{margin:0;font:600 20px 'Cormorant Garamond',serif;color:var(--gold2)}.m{color:var(--mute);font-size:13px;margin:2px 0 8px}
+.q{display:flex;justify-content:space-between;align-items:baseline}.big{font-size:26px;font-weight:600}.ok{color:var(--ok)}.low{color:var(--warn)}.out{color:var(--bad)}
+.act{display:flex;gap:6px;margin-top:10px}.act input{width:70px;flex:0 0 70px;padding:6px 8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font-size:22px;color:var(--gold2)}.kpi span{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:12px}.scr{overflow-x:auto}
+.msg{color:var(--mute);text-align:center;padding:40px 10px}.adm{display:none!important}.isadm .adm{display:block!important}.isadm .act .adm{display:inline-block!important}
+.err{font-size:13px;min-height:18px;margin-top:8px;color:var(--bad)}
+#login{max-width:380px;margin:12vh auto;padding:0 20px;text-align:center}#login h1{font:600 34px 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.14em;margin:0 0 4px}#login p{color:var(--mute);margin:0 0 22px;letter-spacing:.2em;font-size:12px}#login input{width:100%;margin-bottom:10px}#login .btn{width:100%}
+</style></head><body>
+<div id="intro"><div id="wall"></div><div id="veil"></div><div id="ttl"><h1>CLASSIC</h1><div class="ln"></div><p>TILES &amp; GRANITES</p></div><button id="skip">Skip</button></div>
+
+<div id="login" style="display:none"><h1>CLASSIC</h1><p>TILES &amp; GRANITES · STAFF LOGIN</p>
+<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" id="lg">Login</button><div class="err" id="le"></div></div>
+
+<div id="app" style="display:none">
+<div id="dg" style="font-size:12px;color:#a39879;padding:6px 16px 0;word-break:break-word"></div>
+<header><h1>CLASSIC TILES &amp; GRANITES</h1><div class="live" id="live"><span class="dot"></span><span id="ls">Connecting…</span></div></header>
+<nav id="nav"><button data-p="stock" class="a">Stock</button><button data-p="sell">New Sale</button><button data-p="sales">Sales</button><button id="out" style="flex:.6">Logout</button></nav>
+
+<section class="pg a" id="stock">
+<div class="kpi"><div><b id="k1">0</b><span>Items</span></div><div><b id="k2">0</b><span>Low / out of stock</span></div><div class="adm"><b id="k3">₹0</b><span>Stock value</span></div></div>
+<div class="row"><input id="q" type="search" placeholder="Search…"><select id="f"><option value="all">All</option><option value="tile">Tiles</option><option value="granite">Granite</option></select></div>
+<div class="adm card" style="padding:12px;margin-bottom:14px"><h3>Add new item</h3><div class="row" style="margin-top:8px"><input id="an" placeholder="Name"><select id="ak"><option value="tile">Tile</option><option value="granite">Granite</option></select><input id="as" placeholder="Size e.g. 600x600"><input id="ap" type="number" placeholder="Rate ₹/sq ft"><input id="aq" type="number" placeholder="Opening qty"><input id="ac" value="#d8d2c4" placeholder="#hex colour"></div><button class="btn" id="aadd">Add to stock</button></div>
+<div class="grid" id="sg"></div></section>
+
+<section class="pg" id="sell"><div class="card" style="padding:14px"><h3 style="font-size:24px;margin-bottom:10px">Record a sale</h3>
+<div class="row"><select id="si"></select></div><div class="row"><input id="sq" type="number" placeholder="Quantity"><input id="sr" type="number" placeholder="Rate ₹ per unit"></div>
+<div class="row"><input id="sc" placeholder="Customer name"></div><p style="font-size:20px">Total: <b id="tot" style="color:var(--gold2)">₹0</b></p>
+<button class="btn" id="sgo">Record sale</button><div class="err" id="se"></div></div></section>
+
+<section class="pg" id="sales"><div class="kpi"><div><b id="t1">₹0</b><span>Today's sales</span></div><div><b id="t2">0</b><span>Sales today</span></div></div>
+<div class="card scr"><table><thead><tr><th>When</th><th>Item</th><th>Qty</th><th>Total</th><th>Customer</th><th>Staff</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,memoryLocalCache,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,runTransaction,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const OWNER_EMAIL="vinaymaheshwari402@gmail.com"; 
+const app=initializeApp({apiKey:"AIzaSyByp8bgDFkVJZNv7d_4c3Z7RSqtpb5RrV8",authDomain:"classic-tiles-and-granites.firebaseapp.com",projectId:"classic-tiles-and-granites",storageBucket:"classic-tiles-and-granites.firebasestorage.app",messagingSenderId:"570317615193",appId:"1:570317615193:web:600ac430996230594a8148"});
+const auth=getAuth(app),db=initializeFirestore(app,{experimentalForceLongPolling:true,localCache:memoryLocalCache()});
+const $=i=>document.getElementById(i);let items=[],sales=[],me=null,unsub=[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=h=>/^#[0-9a-fA-F]{6}$/.test(h)?h:'#d8d2c4',inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+/* intro */
+(function(){const w=$('wall'),rows=Math.ceil(innerHeight/(innerWidth/6))+1;w.style.gridTemplateRows='repeat('+rows+',1fr)';
+for(let r=0;r<rows;r++)for(let c=0;c<6;c++){const d=document.createElement('div');d.className='c t'+((r*3+c*2+(r%2))%4);d.style.animationDelay=((r+c)*70+Math.random()*120)+'ms';w.appendChild(d)}
+let g=false;const end=()=>{if(g)return;g=true;$('intro').classList.add('out');setTimeout(()=>$('intro').remove(),1200)};$('skip').onclick=end;setTimeout(end,4300)})();
+/* auth */
+const live=(on,m)=>{$('live').className='live'+(on?' on':'');$('ls').textContent=m};
+$('lg').onclick=async()=>{$('le').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('le').textContent='Email ya password galat hai.'}};
+$('out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{unsub.forEach(f=>f());unsub=[];me=u;
+ $('login').style.display=u?'none':'block';$('app').style.display=u?'block':'none';
+ document.body.classList.toggle('isadm',!!u&&(u.email||'').toLowerCase()===OWNER_EMAIL.toLowerCase());
+ if(!u)return;live(false,'Connecting…');diag();
+ unsub.push(onSnapshot(query(collection(db,'stock'),orderBy('name')),s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));s.metadata.fromCache?live(false,'Connecting… '+items.length+' items (cache)'):live(true,'Live · '+items.length+' items');drawStock();fillSel()},e=>live(false,'Error: '+(e.code||e.message))));
+ unsub.push(onSnapshot(query(collection(db,'sales'),orderBy('at','desc'),limit(60)),s=>{sales=s.docs.map(d=>d.data());drawSales()},()=>{}))});
+$('nav').onclick=e=>{const p=e.target.getAttribute('data-p');if(!p)return;document.querySelectorAll('nav button[data-p]').forEach(b=>b.className=b===e.target?'a':'');document.querySelectorAll('.pg').forEach(s=>s.className='pg'+(s.id===p?' a':''))};
+async function diag(){const d=$('dg');d.textContent='Checking server…';const t0=Date.now();try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch('https://firestore.googleapis.com/v1/projects/classic-tiles-and-granites/databases/(default)/documents/stock?pageSize=1',{signal:c.signal});d.textContent='Server reachable (HTTP '+r.status+', '+(Date.now()-t0)+' ms)'}catch(e){d.textContent='Server NOT reachable: '+(e.name==='AbortError'?'timeout 8s':e.message)+' (browser/network is blocking firestore.googleapis.com)'}}
+const stat=n=>n<=0?['Out of stock','out']:n<10?['Low stock','low']:['In stock','ok'];
+function drawStock(){const t=$('q').value.toLowerCase(),f=$('f').value,g=$('sg');g.innerHTML='';
+ const l=items.filter(x=>(f==='all'||x.kind===f)&&(x.name||'').toLowerCase().includes(t));
+ $('k1').textContent=items.length;$('k2').textContent=items.filter(x=>(+x.qty||0)<10).length;$('k3').textContent=inr(items.reduce((a,x)=>a+(+x.qty||0)*(+x.price||0),0));
+ if(!l.length){g.innerHTML='<div class="msg">No items yet.</div>';return}
+ l.forEach(x=>{const s=stat(+x.qty),c=hex(x.color),d=document.createElement('div');d.className='card';
+  d.innerHTML='<div class="sw" style="background:linear-gradient(135deg,'+c+',#fff4 40%,'+c+' 65%,#0005)"></div><div class="b"><h3>'+esc(x.name)+'</h3><div class="m">'+(x.kind==='granite'?'Granite':'Tile')+' · '+esc(x.size)+' · '+inr(x.price)+'/sq ft</div><div class="q"><span class="big">'+esc(x.qty)+'</span><span class="'+s[1]+'">'+s[0]+'</span></div><div class="act"><input type="number" placeholder="+qty" min="1"><button class="btn s" data-a="r">+ Receive</button><button class="btn s adm" data-a="x" style="margin-left:auto">Delete</button></div></div>';
+  d.querySelector('.act').onclick=async e=>{const a=e.target.getAttribute('data-a');if(!a)return;const ref=doc(db,'stock',x.id);
+   try{if(a==='r'){const n=+d.querySelector('input').value;if(n>0){await updateDoc(ref,{qty:increment(n)});d.querySelector('input').value=''}}
+   else if(e.target.textContent==='Delete')e.target.textContent='Sure?';else await deleteDoc(ref)}catch(er){alert('Permission nahi hai ya internet band hai.')}};
+  g.appendChild(d)})}
+$('q').oninput=drawStock;$('f').onchange=drawStock;
+$('aadd').onclick=async()=>{const n=$('an').value.trim();if(!n)return;try{await addDoc(collection(db,'stock'),{name:n,kind:$('ak').value,size:$('as').value.trim(),price:+$('ap').value||0,qty:+$('aq').value||0,color:hex($('ac').value.trim())});['an','as','ap','aq'].forEach(i=>$(i).value='')}catch(e){alert('Item save nahi hua: '+(e.code||e.message))}};
+function fillSel(){const s=$('si'),v=s.value;s.innerHTML='<option value="">Select item…</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' ('+esc(x.size)+') — '+esc(x.qty)+' left</option>').join('');s.value=v}
+const tot=()=>$('tot').textContent=inr((+$('sq').value||0)*(+$('sr').value||0));
+$('si').onchange=()=>{const x=items.find(i=>i.id===$('si').value);if(x)$('sr').value=x.price;tot()};$('sq').oninput=tot;$('sr').oninput=tot;
+$('sgo').onclick=async()=>{const er=$('se');er.style.color='var(--bad)';er.textContent='';const x=items.find(i=>i.id===$('si').value),n=+$('sq').value,r=+$('sr').value;
+ if(!x)return er.textContent='Item select karo.';if(!(n>0))return er.textContent='Quantity likho.';
+ try{await runTransaction(db,async tx=>{const ref=doc(db,'stock',x.id),s=await tx.get(ref),q=+s.data().qty||0;if(q<n)throw new Error('LOW:'+q);
+  tx.update(ref,{qty:q-n});tx.set(doc(collection(db,'sales')),{item:x.name,size:x.size,qty:n,rate:r,total:n*r,customer:$('sc').value.trim(),staff:me.email,uid:me.uid,at:Date.now()})});
+  $('sq').value='';$('sc').value='';tot();er.style.color='var(--ok)';er.textContent='Sale record ho gayi ✓ stock update ho gaya'}
+ catch(e){er.textContent=String(e.message).startsWith('LOW:')?'Sirf '+e.message.slice(4)+' stock bacha hai.':'Save nahi hua ('+(e.code||e.message)+')'}};
+function drawSales(){const d0=new Date();d0.setHours(0,0,0,0);const td=sales.filter(s=>s.at>=d0.getTime());
+ $('t1').textContent=inr(td.reduce((a,s)=>a+(+s.total||0),0));$('t2').textContent=td.length;
+ $('tb').innerHTML=sales.length?sales.map(s=>'<tr><td>'+esc(new Date(s.at).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(s.item)+' '+esc(s.size)+'</td><td>'+esc(s.qty)+'</td><td>'+inr(s.total)+'</td><td>'+esc(s.customer)+'</td><td>'+esc((s.staff||'').split('@')[0])+'</td></tr>').join(''):'<tr><td colspan="6" class="msg">No sales yet.</td></tr>'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
